@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b0f3d">
+<meta name="description" content="Five traits shared by the last five NBA champions. Which does this roster have?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meltckr.github.io/blueprint-audit/">
+<meta property="og:title" content="NBA Championship Blueprint Audit — Current Roster">
+<meta property="og:description" content="Five traits shared by the last five NBA champions. Which does this roster have?">
+<meta property="og:image" content="https://meltckr.github.io/blueprint-audit/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NBA Championship Blueprint Audit, Current Roster">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NBA Championship Blueprint Audit — Current Roster">
+<meta name="twitter:description" content="Five traits shared by the last five NBA champions. Which does this roster have?">
+<meta name="twitter:image" content="https://meltckr.github.io/blueprint-audit/share-card.png">
+<meta name="robots" content="noindex">
+<title>Championship Blueprint Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet, confident front-office audit card; few words, big score.
+   IDEA: the scorecard on a GM's clipboard, read under a Phoenix desert sunset.
+   PICTURE: a sunset arc of five segments that lights orange, one per trait checked, with the score in its centre.
+   COLOUR and TYPE: deep Suns purple field, sunset orange accent, gold for the final win; Barlow Condensed + Inter.
+   LAYOUT: one column for iPhone: title band with arc, then five large tap rows, then score line and actions. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f4fa,#0c0719);
+  --card:light-dark(#ffffff,#161029);
+  --ink:light-dark(#170f33,#f3eefc);
+  --soft:light-dark(#5e5677,#aea4c8);
+  --line:light-dark(#e4dfef,#2a2145);
+  --purple:#1b0f3d;--violet:#3a1d7a;--orange:#f2652a;--flame:#ff8a2b;--gold:#ffc23d;
+  --tick:light-dark(#f2652a,#ff7a32)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto}
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(180deg,#120a2c 0%,var(--purple) 38%,#3b1a6b 70%,#7a2a5c 88%,#c2452f 100%);
+  padding:calc(env(safe-area-inset-top) + 26px) max(env(safe-area-inset-right),20px) 0 max(env(safe-area-inset-left),20px)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(180deg,transparent,rgba(12,7,25,.35))}
+.kick{font:600 13px/1 Inter,sans-serif;color:#ffb98f;margin:0 0 10px}
+h1{font:700 clamp(32px,9vw,44px)/1.02 "Barlow Condensed","Arial Narrow",sans-serif;margin:0;text-wrap:balance;letter-spacing:.2px}
+.sub{margin:12px 0 0;color:#d9d0f0;font-size:15px;line-height:1.45;max-width:36em}
+.dial{position:relative;margin:18px auto 0;width:min(100%,360px);aspect-ratio:2/1.08}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.seg{fill:none;stroke-width:15;stroke-linecap:round;stroke:rgba(255,255,255,.14);transition:stroke .45s ease,filter .45s ease}
+.seg.on{stroke:url(#sun)}
+.seg.on.all{stroke:var(--gold);filter:drop-shadow(0 0 6px rgba(255,194,61,.6))}
+.mid{position:absolute;left:0;right:0;bottom:4px;text-align:center}
+.num{font:700 clamp(58px,17vw,76px)/.9 "Barlow Condensed",sans-serif;white-space:nowrap}
+.num small{font-size:.42em;color:#cdbfe9;font-weight:600}
+.stat{display:inline-block;margin-top:8px;font:600 14px/1 Inter,sans-serif;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;transition:background .3s}
+.stat.hot{background:var(--orange)}.stat.win{background:var(--gold);color:#1b0f3d}
+.horizon{height:26px}
+main{padding:20px max(env(safe-area-inset-left),16px) calc(env(safe-area-inset-bottom) + 28px) max(env(safe-area-inset-right),16px)}
+.scoreline{font:600 15px/1.4 Inter,sans-serif;color:var(--soft);margin:2px 4px 14px}
+.scoreline b{color:var(--ink)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.row{display:flex;align-items:flex-start;gap:14px;padding:16px 16px 16px 14px;min-height:64px;background:var(--card);border:1px solid var(--line);border-radius:16px;cursor:pointer;user-select:none;-webkit-user-select:none;transition:border-color .25s,box-shadow .25s,transform .12s}
+.row:active{transform:scale(.985)}
+.row input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.box{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;margin-top:1px;transition:background .25s,border-color .25s}
+.box svg{width:16px;height:16px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .3s ease .05s}
+.row input:checked~.box{background:var(--tick);border-color:var(--tick)}
+.row input:checked~.box svg{stroke-dashoffset:0}
+.row:has(input:checked){border-color:color-mix(in srgb,var(--orange) 55%,var(--line));box-shadow:0 6px 18px -10px rgba(242,101,42,.55)}
+.row input:focus-visible~.box{outline:3px solid var(--flame);outline-offset:3px}
+.t{display:block;font:600 21px/1.15 "Barlow Condensed",sans-serif;letter-spacing:.2px}
+.d{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:var(--soft)}
+.acts{display:flex;gap:10px;margin-top:18px}
+button{flex:1;min-height:48px;border-radius:14px;font:600 15px/1 Inter,sans-serif;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.pri{background:var(--purple);border-color:var(--purple);color:#fff}
+:root[data-theme=dark] button.pri{background:var(--violet);border-color:var(--violet)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) button.pri{background:var(--violet);border-color:var(--violet)}}
+button:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.note{min-height:20px;margin:10px 4px 0;font-size:13px;color:var(--soft);text-align:center}
+.foot{margin:18px 4px 0;font-size:13px;color:var(--soft);line-height:1.45}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <p class="kick">Phoenix Suns · Ownership</p>
+  <h1>NBA Championship Blueprint Audit — Current Roster</h1>
+  <p class="sub">The five traits shared by the last five NBA champions. Tap each one this roster has right now.</p>
+  <div class="dial" aria-hidden="true">
+    <svg viewBox="0 0 200 108">
+      <defs><linearGradient id="sun" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a2b"/><stop offset="1" stop-color="#f2652a"/></linearGradient></defs>
+      <g id="segs"></g>
+    </svg>
+    <div class="mid">
+      <div class="num"><span id="n">0</span><small>/5</small></div>
+      <span class="stat" id="stat">Ready to Audit</span>
+    </div>
+  </div>
+  <div class="horizon"></div>
+</header>
+<main>
+  <p class="scoreline" id="scoreline" aria-live="polite">Score: <b>0/5</b> (Ready to Audit)</p>
+  <ul class="list" id="list"></ul>
+  <div class="acts">
+    <button type="button" id="copy" class="pri">Copy results</button>
+    <button type="button" id="reset">Reset</button>
+  </div>
+  <p class="note" id="note" aria-live="polite"></p>
+  <p class="foot">Composite of the last five NBA champions. Your checks are saved on this device only.</p>
+</main>
+</div>
+<script>
+{
+const traits=[
+  ["Top-Six Efficiency & Playoff Defense","Top six on both ends of the floor, with a defense that holds up in a seven-game series."],
+  ["One Unsolvable Offensive Engine","A true No. 1 option opponents can't scheme away when the game slows down."],
+  ["Wall of Two-Way Stoppers","Multiple wings and bigs who guard the best players and still punish on offense."],
+  ["Surgical Roster Completion","Every rotation spot fills a defined role, with no weak link for opponents to hunt."],
+  ["Lineup Elasticity & Coaching Adjustments","Can win big, small or switching, and the staff wins the in-series chess match."]
+];
+const labels=["Ready to Audit","Long Way Out","Building the Base","Playoff Threat","True Contender","Championship DNA"];
+const KEY="suns-blueprint-audit-v1";
+let state=[false,false,false,false,false];
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(s)&&s.length===5)state=s.map(Boolean)}catch(e){}
+
+const list=document.getElementById("list");
+list.innerHTML=traits.map((t,i)=>`<li><label class="row" for="c${i}">
+  <input type="checkbox" id="c${i}" data-i="${i}">
+  <span class="box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+  <span><span class="t">${t[0].replace(/&/g,"&amp;")}</span><span class="d">${t[1]}</span></span>
+</label></li>`).join("");
+
+// sunset arc: five segments across a half circle
+const cx=100,cy=100,r=86,gap=6;
+const pt=a=>[cx+r*Math.cos(a),cy-r*Math.sin(a)];
+const segs=document.getElementById("segs");
+let html="";
+for(let i=0;i<5;i++){
+  const a0=Math.PI-(i*36+gap/2)*Math.PI/180,a1=Math.PI-((i+1)*36-gap/2)*Math.PI/180;
+  const p0=pt(a0),p1=pt(a1);
+  html+=`<path class="seg" d="M${p0[0].toFixed(2)} ${p0[1].toFixed(2)} A${r} ${r} 0 0 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}"/>`;
+}
+segs.innerHTML=html;
+const paths=[...segs.querySelectorAll(".seg")];
+const boxes=[...list.querySelectorAll("input")];
+const nEl=document.getElementById("n"),stat=document.getElementById("stat"),line=document.getElementById("scoreline"),note=document.getElementById("note");
+
+function render(){
+  const n=state.filter(Boolean).length;
+  boxes.forEach((b,i)=>{b.checked=state[i]});
+  paths.forEach((p,i)=>{p.classList.toggle("on",i<n);p.classList.toggle("all",n===5)});
+  nEl.textContent=n;
+  stat.textContent=labels[n];
+  stat.className="stat"+(n===5?" win":n>=3?" hot":"");
+  line.innerHTML=`Score: <b>${n}/5</b> (${labels[n]})`;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+list.addEventListener("change",e=>{
+  const i=+e.target.dataset.i;state[i]=e.target.checked;save();render();note.textContent="";
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  state=[false,false,false,false,false];save();render();note.textContent="Cleared.";
+});
+document.getElementById("copy").addEventListener("click",()=>{
+  const n=state.filter(Boolean).length;
+  const txt="NBA Championship Blueprint Audit — Current Roster\nScore: "+n+"/5 ("+labels[n]+")\n\n"+
+    traits.map((t,i)=>(state[i]?"[x] ":"[ ] ")+t[0]).join("\n");
+  const done=()=>{note.textContent="Copied. Paste it into a text or email."};
+  try{
+    navigator.clipboard.writeText(txt).then(done).catch(()=>{note.textContent="Copy isn't allowed here. Take a screenshot instead."});
+  }catch(e){note.textContent="Copy isn't allowed here. Take a screenshot instead."}
+});
+render();
+}
+</script>
+</body>
+</html>
